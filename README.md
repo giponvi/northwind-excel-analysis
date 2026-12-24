@@ -6,7 +6,7 @@ Painel de vendas da Northwind Traders em Excel.
 ## Fonte dos dados
 - Base: Northwind Traders (Maven Analytics, domínio público)
 - Link: https://mavenanalytics.io/data-playground/northwind-traders
-- Baixado em: (data)
+- Baixado em: 23.12.26
 
 ## Estrutura de pastas
 - `dados-originais/`: arquivos como foram baixados, nunca editados
