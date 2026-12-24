@@ -33,7 +33,6 @@ Registro das decisões tomadas no Projeto 1 da Apostila 1, cada uma com o motivo
 | 10 | Dar às consultas e tabelas nomes **em português, sem acento nem espaço** (por exemplo `Produtos`, `Categorias`, `Clientes`, `Funcionarios`, `Pedidos`, `Expedidores`, mais a tabela de detalhes do pedido, conforme a apostila). | Ficam legíveis e funcionam bem em fórmulas e referências estruturadas. | Apostila | 23/12/2026 |
 | 11 | Trazer `data_dictionary.csv` para uma aba **Dicionario**. | Documentar o significado de cada coluna dentro do próprio arquivo. A coluna Table usa os mesmos nomes das abas/consultas (ex.: `Pedidos`, `Detalhes_de_pedidos`); foram acrescentadas as colunas **Tipo no Excel** e **Observação** (36 campos). **Status: feita em 23/12/2026.** | Apostila / Usuário | 23/12/2026 |
 | 16 | A **primeira conversão** de cada coluna de texto para número deve ser **Usando Localidade (Inglês – Estados Unidos)**; excluir qualquer passo "Alterar Tipo" automático que venha antes. | Um passo automático anterior leu `23.25` com a localidade do Excel (português) e gerou `2325`; o passo seguinte já recebia número e não corrigia. Detectado no Tofu de `Produtos[unitPrice]` e corrigido; vale também para `Detalhes_de_pedidos[unitPrice]` e `Pedidos[freight]`. | Prática | 23/12/2026 |
-| 17 | **Um repositório no GitHub por projeto**, com nome em inglês, minúsculas e hífen (Projeto 1: `northwind-excel-analysis`). | Cada repositório aparece separado no perfil, pode ser fixado e abre direto no README do projeto, o que facilita a leitura por recrutadores. Nomes em inglês atendem também a vagas fora do Brasil. Nenhum dado pessoal (inventário da Promoção Humana) vai para o Git. | Usuário / Prática | 23/12/2026 |
 
 ## Qualidade dos dados (vazios)
 
@@ -43,6 +42,13 @@ Registro das decisões tomadas no Projeto 1 da Apostila 1, cada uma com o motivo
 | 13 | **`Funcionarios[reportsTo]`: manter os vazios como `null`.** | 1 funcionário em 9 (11%) está vazio: é o Andrew Fuller (`employeeID` 2), Vice-Presidente de Vendas, que não tem chefe. É um vazio legítimo (topo da hierarquia). Trocar por `0` inventaria um chefe que não existe e atrapalharia as buscas por chefe. | Prática | 23/12/2026 |
 | 14 | **`Pedidos[shippedDate]`: manter os vazios como `null`.** | 21 de 830 pedidos (2,5%, mostrado como 3%) estão sem data de envio. São os pedidos mais recentes (08/04/2015 a 06/05/2015) e a base termina em 06/05/2015, então "vazio" significa "ainda não enviado". Preencher com uma data diria que foram enviados. Conferido no `orders.csv`: nenhum pedido tem envio antes da data do pedido. | Prática | 23/12/2026 |
 | 15 | Os **21 pedidos em aberto ficam fora** de qualquer média de tempo de entrega (data de envio menos data do pedido); o vazio de `shippedDate` serve para contar pedidos pendentes. | Sem data de envio, o cálculo de prazo quebra ou distorce a média. **Status: regra a aplicar nos capítulos de datas e de somas condicionais.** | Prática | 23/12/2026 |
+
+## Versionamento (GitHub)
+
+| # | Decisão | Motivo | Origem | Data |
+|---|---|---|---|---|
+| 17 | **Um repositório no GitHub por projeto**, com nome em inglês, minúsculas e hífen (Projeto 1: `northwind-excel-analysis`). | Cada repositório aparece separado no perfil, pode ser fixado e abre direto no README do projeto, o que facilita a leitura por recrutadores. Nomes em inglês atendem também a vagas fora do Brasil. Nenhum dado pessoal (inventário da Promoção Humana) vai para o Git. | Usuário / Prática | 23/12/2026 |
+| 18 | Criar o `.gitignore` (`~$*` e `*.tmp`) **antes do primeiro commit** e publicar o repositório no GitHub já ao fim da parte 1, com um commit ao fim de cada capítulo. | O Excel cria um arquivo temporário `~$...xlsx` enquanto a planilha está aberta, que não deve ir para o repositório. Publicar cedo guarda o histórico do projeto e serve de backup. Na prática, o primeiro commit saiu sem o `.gitignore` e a correção é remover o arquivo do índice com `git rm --cached` e fazer um novo commit. | Prática | 23/12/2026 |
 
 ---
 
